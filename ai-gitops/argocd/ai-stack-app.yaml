@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openshift-ai-stack
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com
+    targetRevision: main
+    path: ai-gitops/manifests
+  destination:
+    server: https://default.svc
+    namespace: ai-stack
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
