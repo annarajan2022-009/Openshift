@@ -10,7 +10,7 @@ spec:
     targetRevision: main
     path: ai-gitops/manifests
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: ai-stack
   syncPolicy:
     automated:
