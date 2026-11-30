@@ -4,7 +4,7 @@ metadata:
   name: ai-stack-minio
   namespace: argocd
 spec:
-  project: default
+  project: ai-stack
   source:
     repoURL: https://github.com/annarajan2022-009/Openshift.git
     targetRevision: main
