@@ -1,0 +1,39 @@
+# custom-values.yaml
+mode: standalone
+
+# 1. Fix the ImagePullBackOff by using an accessible public image
+image:
+  repository: cgr.dev/chainguard/minio
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Disable the post-install mc client job (which also defaults to blocked quay.io/minio/mc)
+mcImage:
+  repository: cgr.dev/chainguard/minio-client
+  tag: latest
+
+# 2. Root credentials (change these for production)
+rootUser: admin
+rootPassword: password123
+
+# 3. Storage configuration
+persistence:
+  enabled: true
+  size: 10Gi
+
+# 4. OpenShift SCC compatibility
+serviceAccount:
+  create: false
+  name: ai-stack  # Uses your existing ServiceAccount from ai-stack-scc-rbac.yaml
+
+securityContext:
+  enabled: true
+  runAsUser: null
+  runAsGroup: null
+  fsGroup: null
+
+# 5. Single-node resource limits
+resources:
+  requests:
+    memory: 512Mi
+    cpu: 250m
