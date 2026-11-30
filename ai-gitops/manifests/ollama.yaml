@@ -23,15 +23,15 @@ spec:
               value: "/tmp/.ollama/models"
           ports:
             - containerPort: 11434
-        resources:
-          requests:
-            cpu: 500m
-            memory: 2Gi
-            ephemeral-storage: 2Gi
-          limits:
-            cpu: "4"
-            memory: 8Gi
-            ephemeral-storage: 8Gi
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+              ephemeral-storage: 2Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+              ephemeral-storage: 8Gi
 
           volumeMounts:
             - name: ollama-tmp
