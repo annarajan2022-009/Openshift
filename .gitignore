@@ -1,3 +1,4 @@
 monitoring/alloy/
 monitoring/loki/
-minio/minio-secret.yaml
+ai-gitops/minio/minio-secret.yaml
+ai-gitops/minio/minio-manifests/minio/templates/secrets.yaml
