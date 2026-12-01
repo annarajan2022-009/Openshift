@@ -7,7 +7,6 @@ metadata:
   labels:
     app: minio
     chart: minio-5.4.0
-    release: minio
     heritage: Helm
 spec:
   type: ClusterIP
