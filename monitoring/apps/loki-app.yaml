@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: https://github.io
       chart: loki
-      targetRevision: "*"
+      targetRevision: 6.29.0
       helm:
         releaseName: loki
         valueFiles:
@@ -19,7 +19,7 @@ spec:
       targetRevision: main
       ref: values
   destination:
-    server: https://default.svc
+    server: https://kubernetes.default.svc
     namespace: monitoring
   syncPolicy:
     automated:

@@ -1,2 +1,3 @@
 monitoring/alloy/
 monitoring/loki/
+minio/minio-secret.yaml

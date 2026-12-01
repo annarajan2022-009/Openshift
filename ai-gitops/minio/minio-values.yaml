@@ -12,9 +12,13 @@ mcImage:
   repository: cgr.dev/chainguard/minio-client
   tag: latest
 
+
+# 2. Root credentials via Kubernetes Secret
+existingSecret: "minio-credentials"
+
 # 2. Root credentials (change these for production)
-rootUser: admin
-rootPassword: password123
+#rootUser: admin
+#rootPassword: password123
 
 # 3. Storage configuration
 persistence:
@@ -32,8 +36,13 @@ securityContext:
   runAsGroup: null
   fsGroup: null
 
-# 5. Single-node resource limits
+# 5. Single-node resource limits & disk protection
 resources:
   requests:
     memory: 512Mi
     cpu: 250m
+    ephemeral-storage: 256Mi
+  limits:
+    memory: 1Gi
+    cpu: 500m
+    ephemeral-storage: 1Gi
