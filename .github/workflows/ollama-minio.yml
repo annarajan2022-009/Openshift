@@ -1,0 +1,45 @@
+name: Ollama Inference & MinIO Upload
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  run-llm-pipeline:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Inference via OpenShift Ollama
+        run: |
+          $body = @{
+            model = "llama3.2:1b"
+            prompt = "Summarize the purpose of CI/CD in 3 bullet points."
+            stream = $false
+          } | ConvertTo-Json
+
+          # Bypass CRC self-signed SSL check in PowerShell
+          [System.Net.ServicePointManager]::ServerCertificateValidationCallback = {$true}
+          $response = Invoke-RestMethod -Uri "https://apps-crc.testing" -Method Post -Body $body -ContentType "application/json"
+          $response.response | Out-File -FilePath output.txt -Encoding utf8
+          Get-Content output.txt
+
+      - name: Download MinIO Client (mc.exe)
+        run: |
+          if (!(Test-Path "mc.exe")) {
+            Invoke-WebRequest -Uri "https://min.io" -OutFile "mc.exe"
+          }
+
+      - name: Upload Result to MinIO
+        env:
+          MINIO_ENDPOINT: ${{ secrets.MINIO_ENDPOINT }}
+          MINIO_ACCESS_KEY: ${{ secrets.MINIO_ACCESS_KEY }}
+          MINIO_SECRET_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+          MINIO_BUCKET: ${{ secrets.MINIO_BUCKET }}
+        run: |
+          .\mc.exe --insecure alias set myminio $env:MINIO_ENDPOINT $env:MINIO_ACCESS_KEY $env:MINIO_SECRET_KEY
+          .\mc.exe --insecure mb --ignore-existing myminio/$env:MINIO_BUCKET
+          .\mc.exe --insecure cp output.txt myminio/$env:MINIO_BUCKET/runs/${{ github.run_id }}/output.txt
