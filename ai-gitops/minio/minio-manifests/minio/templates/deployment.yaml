@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: minio
-          image: docker.io/minio/minio:latest
+          image: docker.io/minio/minio:RELEASE.2025-02-28T09-55-16Z
           args:
             - server
             - /data
