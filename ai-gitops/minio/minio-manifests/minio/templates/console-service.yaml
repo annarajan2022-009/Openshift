@@ -17,4 +17,3 @@ spec:
       targetPort: 9001
   selector:
     app: minio
-    release: minio
