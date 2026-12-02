@@ -6,8 +6,8 @@ metadata:
 spec:
   to:
     kind: Service
-    name: ollama
+    name: ollama-service
   port:
-    targetPort: http
+    targetPort: 11434
   tls:
     termination: edge
