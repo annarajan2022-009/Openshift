@@ -37,7 +37,7 @@ spec:
         - name: ollama
           securityContext:
             {}
-          image: "ollama/ollama:0.40.17"
+          image: "ollama/ollama:latest"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -72,6 +72,19 @@ spec:
             timeoutSeconds: 3
             successThreshold: 1
             failureThreshold: 6
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - |
+                    while ! /bin/ollama ps > /dev/null 2>&1; do
+                      sleep 5
+                    done
+
+                    /bin/ollama pull  llama3.2:1b
       volumes:
         - name: ollama-data
-          emptyDir: { }
+          persistentVolumeClaim:
+            claimName: ollama

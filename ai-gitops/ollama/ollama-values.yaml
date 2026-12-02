@@ -1,0 +1,17 @@
+# Example override values for Ollama on OpenShift with MinIO
+replicaCount: 1
+
+image:
+  repository: ollama/ollama
+  tag: latest
+  pullPolicy: IfNotPresent
+
+ollama:
+  models:
+    pull:
+      - llama3.2:1b
+
+# Enable persistent storage on OpenShift
+persistentVolume:
+  enabled: true
+  size: 20Gi

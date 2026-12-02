@@ -17,3 +17,6 @@ subjects:
   - kind: ServiceAccount
     name: ai-stack
     namespace: ai-stack
+  - kind: ServiceAccount
+    name: ollama
+    namespace: ai-stack
